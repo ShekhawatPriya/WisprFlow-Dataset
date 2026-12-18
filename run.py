@@ -71,6 +71,7 @@ def main():
             "submit",
             "fetch",
             "import",
+            "restore",
             "discover",
             "status",
             "pause",
@@ -107,6 +108,10 @@ def main():
         if hold() and cmd != "export":
             print("Paused")
             return
+        if cmd == "restore":
+            from saved_archive import restore, ARCHIVE
+
+            restore(d, args.path or ROOT / ARCHIVE)
         if cmd == "import":
             saved(args.path)
         if cmd == "discover":
@@ -133,11 +138,10 @@ def main():
                             "select 1 from sources where state='asr'"
                         ).fetchone()
                     ):
-                        if cmd in ("start", "api"):
-                            if not fetch(n):
-                                break
-                        else:
-                            break
+                        print(
+                            "No queued speech. Restore the private archive before continuing."
+                        )
+                        break
                 if cmd != "api":
                     atomic(
                         ROOT / "tasks.jsonl",
