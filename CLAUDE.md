@@ -6,14 +6,14 @@ Start work when given this repository for generation. Do not stop after summariz
 
 ## Use the original saved speech first
 
-In the owner's connected Google Drive, open **WisprFlow Voice-15 Saved Transcripts** and download **Voice15-Saved-Transcripts.zip** into private cloud storage. If the connector cannot download a ZIP, use the authorized Drive browser session. Keep the archive outside Git. No AssemblyAI key or transcription quota is needed. If access fails, report the access problem. Never substitute YouTube captions, retranscribe audio or generate synthetic speech for this queue.
+Use the public `Voice15-Saved-Transcripts.zip` in the repository root. Run the restore command from that directory and keep generated work in private storage. No AssemblyAI key or transcription quota is needed. If access fails, report the access problem. Never substitute YouTube captions, retranscribe audio or generate synthetic speech for this queue.
 
 Use a fresh persistent OWF_VOICE_DIR if earlier trials used captions. Keep that directory for every subsequent session. The restore command verifies the archive and original transcript text, imports 6,122 pending VIDEO_ID.json inputs, and skips one duplicate. Expect 6,121 unique queued transcripts in a fresh workspace. Leave the 1,051 previously segmented files in 02-previously-segmented out of the queue. Sonnet 5.5 selects complete passages from the original transcript.text and then edits and reviews each candidate. Do not count transcripts as approved pairs.
 
 ## First run
 
 1. Use a durable private directory with Python 3.11 or newer, Git and internet access to GitHub, PyPI and YouTube. Clone this repository or unpack its main branch. If available, use Deno for yt-dlp's JavaScript support. Set OWF_VOICE_DIR to a persistent absolute directory outside the clone if the checkout is temporary. Keep that value stable across runs. The default is work/ inside this checkout.
-2. Run `sh start.sh /private/Voice15-Saved-Transcripts.zip` from the root using the actual downloaded path. With no shell script support, create a venv, install requirements.txt, run `python -m unittest -v`, then `python run.py restore /private/Voice15-Saved-Transcripts.zip` and `python run.py start -n 2`. Use the venv interpreter for all commands. If the environment lacks execution, try an already authorized cloud runner. Report the exact missing capability if none is available.
+2. Run `sh start.sh ./Voice15-Saved-Transcripts.zip` from the root using the actual downloaded path. With no shell script support, create a venv, install requirements.txt, run `python -m unittest -v`, then `python run.py restore ./Voice15-Saved-Transcripts.zip` and `python run.py start -n 2`. Use the venv interpreter for all commands. If the environment lacks execution, try an already authorized cloud runner. Report the exact missing capability if none is available.
 3. Use the job loop below. A Duet subscription does not establish an API key or confirm which model runs each task. Verify the execution model before processing content. Never label unknown model output as Sonnet. If you cannot establish Sonnet access, finish the import and queue checks and report the model blocker. Do not downgrade.
 
 ## Job loop
