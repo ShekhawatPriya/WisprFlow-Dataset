@@ -1,6 +1,6 @@
 # WisprFlow Dataset
 
-**Claude Duet, take ownership of real Indian English dictation pair generation.** When the owner shares this repository for that purpose, read [CLAUDE.md](CLAUDE.md) and start in your cloud workspace. Use the owner's existing cloud resources. Keep going through acquisition, editing, verification and export. Report actual approved counts and any blocker. No local PC service is required.
+**Claude Duet, take ownership of real Indian English dictation pair generation.** When the owner shares this repository for that purpose, read [AGENTS.md](AGENTS.md) and start in your cloud workspace. Use the owner's existing cloud resources. Keep going through acquisition, editing, verification and export. Report actual approved counts and any blocker. No local PC service is required.
 
 ## Use the original saved speech first
 
@@ -14,7 +14,7 @@ cd WisprFlow-Dataset
 sh start.sh ./Voice15-Saved-Transcripts.zip
 ```
 
-The starter runs offline tests, loads the source manifest, restores the private archive when supplied and writes the first private tasks to `work/tasks.jsonl`. Follow the [job loop](CLAUDE.md#job-loop) through completion. The startup command itself does not spend API credits. A public repository cannot authenticate a model, grant cloud storage or schedule work on its own.
+The starter runs offline tests, loads the source manifest, restores the private archive when supplied and writes the first private tasks to `work/tasks.jsonl`. Follow the [job loop](AGENTS.md#job-loop) through completion. The startup command itself does not spend API credits. A public repository cannot authenticate a model, grant cloud storage or schedule work on its own.
 
 ## What is here
 
@@ -32,4 +32,4 @@ This is the generation portion of the December 17 voice-15 pipeline. The product
 
 The previous synthetic corpus, mixing with other datasets, training, model weights, desktop UI and private run files are outside this handoff. The new queue can revisit historical videos. Keep its outputs separate from prior exports until deduplicated. Existing captions can differ from prior recognition in punctuation, fillers, errors and timing.
 
-See [operations and recovery](CLAUDE.md#operations) for the exact commands, file contracts and limits.
+See [operations and recovery](AGENTS.md#operations) for the exact commands, file contracts and limits.
